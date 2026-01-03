@@ -1,0 +1,31 @@
+Output:
+========== AI BASED SENTIMENT ANALYZER ==========
+
+Review : This product is amazing and works perfectly!
+Sentiment : Positive
+Confidence Score : 0.99
+--------------------------------------------
+Review : Worst experience ever. Totally disappointed.
+Sentiment : Negative
+Confidence Score : 0.98
+--------------------------------------------
+Review : It is okay, not great but not bad either.
+Sentiment : Neutral
+Confidence Score : 0.56
+--------------------------------------------
+Review : I love this phone, battery life is excellent.
+Sentiment : Positive
+Confidence Score : 0.97
+--------------------------------------------
+Review : Very poor quality, waste of money.
+Sentiment : Negative
+Confidence Score : 0.96
+--------------------------------------------
+
+============= SENTIMENT SUMMARY =============
+Total Reviews : 5
+Positive : 2
+Negative : 2
+Neutral  : 1
+
+========== PROJECT EXECUTION COMPLETED ==========

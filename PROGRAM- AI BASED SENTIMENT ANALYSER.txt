@@ -1,0 +1,69 @@
+#AI-Based Sentiment Analyzer Project
+#Technologies: Python, Hugging Face 
+Transformers
+from transformers import pipeline
+
+#Load sentiment analysis model
+sentiment_analyzer = pipeline("sentiment-analysis")
+
+#Sample social media / product reviews
+reviews = [
+"This product is amazing and works perfectly!",
+"Worst experience ever. Totally disappointed.",
+"It is okay, not great but not bad either.",
+"I love this phone, battery life is excellent.",
+"Very poor quality, waste of money."
+]
+
+positive = 0
+negative = 0
+neutral = 0
+
+results = []
+
+print("\n========== AI BASED SENTIMENT ANALYZER ==========\n")
+
+#Analyze each review
+for review in reviews:
+analysis = sentiment_analyzer(review)[0]
+label = analysis['label']
+score = analysis['score']
+
+# Convert model output to Positive / Negative / Neutral
+if label == "POSITIVE" and score > 0.6:
+sentiment = "Positive"
+positive += 1
+elif label == "NEGATIVE" and score > 0.6:
+sentiment = "Negative"
+
+
+
+
+negative += 1
+else:
+sentiment = "Neutral"
+neutral += 1
+
+results.append((review, sentiment, round(score, 2)))
+
+print("Review :", review)
+print("Sentiment :", sentiment)
+print("Confidence Score :", round(score, 2))
+print("--------------------------------------------")
+
+Summary
+total = len(reviews)
+
+print("\n============= SENTIMENT SUMMARY =============")
+print("Total Reviews :", total)
+print("Positive :", positive)
+print("Negative :", negative)
+print("Neutral  :", neutral)
+
+Visual Output using ASCII Bar Chart
+print("\n============= VISUAL REPORT =================")
+print("Positive |", ""  positive)
+print("Negative |", ""  negative)
+print("Neutral  |", ""  neutral)
+
+print("\n========== PROJECT EXECUTION COMPLETED ==========")
